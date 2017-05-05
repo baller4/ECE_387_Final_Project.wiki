@@ -4,6 +4,7 @@
 
 By Ian Baker
 
+##### Overview
 * [Introduction](https://github.com/baller4/ECE_387_Final_Project/wiki#introduction)
 * [Required Parts](https://github.com/baller4/ECE_387_Final_Project/wiki#required-parts)
 * [The Building Process](https://github.com/baller4/ECE_387_Final_Project/wiki#the-building-process)
