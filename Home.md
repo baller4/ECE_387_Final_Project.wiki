@@ -1,6 +1,14 @@
 # ECE 387: Final Project Wiki
 
+![](https://www.epictinker.com/v/vspfiles/photos/IT-NRF24L01-2.jpg)
+
 By Ian Baker
+
+* [Introduction](https://github.com/baller4/ECE_387_Final_Project/wiki#introduction)
+* [Required Parts](https://github.com/baller4/ECE_387_Final_Project/wiki#required-parts)
+* [The Building Process](https://github.com/baller4/ECE_387_Final_Project/wiki#the-building-process)
+* [Results](https://github.com/baller4/ECE_387_Final_Project/wiki#results)
+* [References](https://github.com/baller4/ECE_387_Final_Project/wiki#references)
 
 ## Introduction
 
