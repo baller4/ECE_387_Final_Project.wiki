@@ -64,8 +64,17 @@ The RC was built using a Seeed Motor Shield V2.0, but for this project most moto
 
 **Part 3: Putting the Etch A Sketch Together**
 
-The main components of the Etch A Sketch are the TFT LCD color display, the two push buttons, and two potentiometers. 
--screen
+The main components of the Etch A Sketch are the TFT LCD color display, the two push buttons, and two potentiometers. The LCD screen can be seen here --> [LCD Screen Pins](https://raw.githubusercontent.com/baller4/ECE_387_Final_Project/master/Circuits/lcdscreen.jpg). To connect the LCD screen pins to the arduino...
+* GND --> GND
+* 5V --> 5V
+* RESET --> Pin 8
+* D/C --> Pin 9
+* CARD_CS --> Nothing
+* TFT_CS --> Nothing
+* MOSI --> Pin 11
+* SCK --> Pin 13
+* LTE --> 5V
+
 -pots
 -buttons
 [Etch A Sketch Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Etch-A-Sketch)
