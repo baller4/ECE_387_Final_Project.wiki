@@ -75,9 +75,8 @@ The main components of the Etch A Sketch are the TFT LCD color display, the two 
 * SCK --> Pin 13
 * LTE --> 5V
 
--pots
--buttons
-[Etch A Sketch Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Etch-A-Sketch)
+The LCD display uses two potentiometers to draw lines on the screen. Connecting the potentiometers to the arudino requires connecting one side (either left or right) to 5V and the other to ground. The middle pin on one of th potentiometers will go to Analog Input A1 to manipulate the y-axis, and the other will go to Analog Input A0 to manipulate the x-axis of the screen. The screen also uses two push buttons. The first is the erase button connected to pin 2 of the arduino, and the other is the execute button connected to pin 4 of the arduino. They can be implemented as pictured in the final 
+[Etch A Sketch Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Etch-A-Sketch).
 
 **Part 4: Integration**
 
