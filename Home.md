@@ -52,6 +52,8 @@ Before anything else, it was important to test that communication between the tw
 
 ![nRF2401 Pins](https://i.stack.imgur.com/Wg6a6.jpg)
 
+The nRF2401 must use 3.3V as its power source or else issues may arise.
+
 ### Results
 
 The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hardcoded to execute a specific amount of data without limiting the user.
