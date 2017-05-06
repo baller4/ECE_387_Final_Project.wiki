@@ -187,3 +187,120 @@ void moveCar(int x, int y) {
 ````
 
 ## Combined Sections
+
+```
+void loop() {
+  
+  while(drawing) {
+    draw();
+  }
+  
+  TFTscreen.background(0, 0, 255); //red to tell the user that the car is executing
+  while(!done) {
+    readData();
+  }
+
+  done = false;
+  TFTscreen.background(0, 255, 0); //green to tell the user ready to draw again
+  delay(2000);
+  
+  TFTscreen.background(0, 0, 0); //black
+  drawing = true;
+}
+````
+
+```
+void draw() {
+
+  ...
+
+  xRelative = mappedX * -1; //x increment relative to user
+  yRelative = mappedY;
+
+  //data only is saved if one or the other is not 0
+  if((xRelative != 0) || (yRelative != 0)) {
+    index = index + 2;
+    instructions[index-2] = xRelative;
+    instructions[index-1] = yRelative;
+  }
+  if(index == 32) { //when one packet is filled
+      send(); //send the packet
+      drawingLength = drawingLength + 1; //increase the drawing length
+      index = 0; //reset the packet
+  }
+
+  ...
+
+  //if the erasePin is pressed
+  if(digitalRead(erasePin) == HIGH) {
+    TFTscreen.background(0, 0, 0);
+    index = 0;
+    drawing = false;
+    drawingLength = 0;
+    sendChar(erase); //send erase signal
+    reInitPos();
+  }
+  //if the send pin is pressed or the maxImageLength is reached
+  if ((digitalRead(sendPin) == HIGH)||(drawingLength == maxImageLength)) {
+    TFTscreen.background(0, 0, 0);
+    index = 0;
+    drawing = false;
+    sendChar(execute); //send execute signal
+    drawingLength = 0;
+    reInitPos();
+  }
+}
+````
+
+```
+void loop() {
+  //while the Etch A Sketch (the master) is sending image data
+  while(!done) {
+    readData(); //read the data
+  }
+  delay(5000);
+  send(); //send the done signal
+  done = false; //reset for another image
+}
+````
+
+```
+void readData() {
+  
+   ...
+
+    //copy the read data into the 2D Array
+    memcpy(carDirections[index], carData, 32);
+    index = index + 1;
+    
+    if(carData[0] == 'B') { //'B' is the erase/restart signal from the master
+      Serial.println("ERASE");
+      index = 0; //"erase"
+      done = true; //done with erasing
+    }
+    if(carData[0] == 'A') { //'A' is the execute signal from the master
+      for(int i = 0; i < index-1; i++) { //for each array except the last which only contains image length
+       for(int j = 2; j < 32; j = j + 2) {
+         moveCar(carDirections[i][j-2], carDirections[i][j-1]);
+         delay(200);
+       }
+      }
+      stopCar();
+      index = 0;
+      done = true; //done without execution
+    }
+    if(index == maxImageLength) { //if the maxImageLenth is reached
+      for(int i = 0; i < index; i++) {
+       for(int j = 2; j < 32; j = j + 2) {
+         moveCar(carDirections[i][j-2], carDirections[i][j-1]);
+         delay(200);
+       }
+      }
+      stopCar();
+      index = 0;
+      done = true; //done without execution
+    }
+
+  }
+}
+````
