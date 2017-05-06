@@ -26,9 +26,9 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 ### Required Parts
 
 * 1.8" 18-bit color TFT LCD display with microSD card breakout - ST7735R from Adafruit
-* 1 x Push Button
+* 2 x Push Button
 * 2 x Potentiometers
-* 1 x 10k Ohm Resistor
+* 2 x 10k Ohm Resistor
 * 2 x Breadboards
 * 2 x nRF24L01+ 2.4GHz Wireless RF Transceivers
 * 14 x Male to Female wires
@@ -64,7 +64,11 @@ The RC was built using a Seeed Motor Shield V2.0, but for this project most moto
 
 **Part 3: Putting the Etch A Sketch Together**
 
-The main components of the Etch A Sketch are the TFT LCD color display, the two push buttons, and two potentiometers.
+The main components of the Etch A Sketch are the TFT LCD color display, the two push buttons, and two potentiometers. 
+-screen
+-pots
+-buttons
+[Etch A Sketch Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Etch-A-Sketch)
 
 **Part 4: Integration**
 
