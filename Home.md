@@ -39,7 +39,7 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 * Part 3: Putting the Etch A Sketch Together
 * Part 4: Integration
 
-**Part 1:**
+**Part 1: Testing Two Way RF Communication**
 
 Before anything else, it was important to test that communication between the two transceivers was working. To connect the nRF2401 to an Arduino Uno use the following pin connects below. e.x. (nRF2401 Pin) --> (Arduino Pin)
 * Vcc --> 3.3V
@@ -54,15 +54,13 @@ Before anything else, it was important to test that communication between the tw
 
 The nRF2401 must use 3.3V as its power source or else issues may arise. Once each transceiver was connected to an Arduino, they were tested by sending simple data back and forth. Using the send() and readData() functions (explained [here](https://github.com/baller4/ECE_387_Final_Project/wiki/Code-Explained)) from the RF24 library, the test was completed by confirming that data was being exchanged via the Serial monitor.
 
-**Part 2:**
+**Part 2: The Car**
 
-The RC was built using a Seeed Motor Shield V2.0, but for this project most motor shields or a dual h-bridge could easily replace it. The shield was used to drive two built in DC motors on the SparkFun Magician Chassis. The complete car circuit, including the chassis, motor shield, arduino, and RF Transceiver, can be found at the link below.
+The RC was built using a Seeed Motor Shield V2.0, but for this project most motor shields or a dual h-bridge could easily replace it. The shield was used to drive two built in DC motors on the SparkFun Magician Chassis. The complete car circuit, including the chassis, motor shield, arduino, and RF Transceiver, can be found at [this link](https://github.com/baller4/ECE_387_Final_Project/wiki/Car).
 
-[Car Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Car)
+**Part 3: Putting the Etch A Sketch Together**
 
-**Part 3:**
-
-**Part 4:**
+**Part 4: Integration**
 
 
 ### Results
