@@ -1,4 +1,4 @@
-# ECE 387: Final Project Wiki
+# ECE 387 (Embedded Systems Design): Final Project
 
 ![](https://www.epictinker.com/v/vspfiles/photos/IT-NRF24L01-2.jpg)
 
