@@ -52,7 +52,7 @@ Before anything else, it was important to test that communication between the tw
 
 ![nRF2401 Pins](https://i.stack.imgur.com/Wg6a6.jpg)
 
-The nRF2401 must use 3.3V as its power source or else issues may arise.
+The nRF2401 must use 3.3V as its power source or else issues may arise. Once each transceiver was connected to an Arduino, they were tested by sending simple data back and forth. Using the send() and readData() functions (explained here) from the RF24 library, the test could be completed by confirming data was being exchanged via the Serial monitor.
 
 ### Results
 
