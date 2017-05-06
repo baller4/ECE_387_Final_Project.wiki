@@ -2,6 +2,8 @@
 * [Etch A Sketch](https://github.com/baller4/ECE_387_Final_Project/wiki/Code-Explained#etch-a-sketch)
 * [RC Car](https://github.com/baller4/ECE_387_Final_Project/wiki/Code-Explained#rc-car)
 * [Combined Sections](https://github.com/baller4/ECE_387_Final_Project/wiki/Code-Explained#combined-sections)
+     * Etch A Sketch
+     * Car
 
 ## RF Transceivers
 
@@ -190,6 +192,22 @@ void moveCar(int x, int y) {
 
 The following blocks of code that are explained pull from all the previous sections above. This section explains the crucial logic that makes this project work.
 
+**Etch A Sketch**
+
+The block of code below defines the important variables used by the Etch A Sketch.
+```
+char instructions[32]; //char array to send car instructions
+int index = 0; //to keep track of instructions index
+char drawingLength = 0; //number of instructions arrays sent
+int maxImageLength = 30; //maxImageLength must match that of the slave
+
+char execute = 'A'; //execute signal
+char erase = 'B'; //erase signal
+
+boolean drawing = true;
+boolean done = false;
+````
+In the Etch A Sketch Loop shown below, the user draws an image until the Boolean drawing is set to false within the draw() method. When this happens, the background is set to red until the done signal is received from the car. Then the screen is set to green, and then back to black to start over.
 ```
 //Etch A Sketch Loop
 void loop() {
@@ -211,7 +229,7 @@ void loop() {
   drawing = true;
 }
 ````
-
+The draw() method below contains the same components of the one above except the parts shown below are added. instructions[] is the character array that drawing data is saved to, and when the array is filled it is sent to the car then the index is set back to zero in order to send another array. Data is saved to instructions[] and sent in the form {x0, y0, x1, y1, x2, y2..., x31, y31}. The variable drawingLength is used to keep track of how many packets are sent to the car. There are three cases where the system is reset: the erase button is pressed, the execute button is pressed, or the maxImageLength is reached. (... marks where previous code that has been explained goes)
 ```
 void draw() {
 
@@ -255,6 +273,20 @@ void draw() {
 }
 ````
 
+**Car**
+
+The next block of code shows the variable that are important to understand before analyzing the car loop.
+```
+char carData[32]; //array that will hold incoming data
+int maxImageLength = 30; //30 packets max, this number can increase or decrease,
+                      //but limits the size of the image that can be received.
+char carDirections[30][32]; //must be carDirections[maxImageLength][32]
+int index = 0; //which array is being copied to
+
+char doneSignal[5] = "DONE";
+boolean done = false;
+````
+Here is the loop that the car runs.
 ```
 //Car loop
 void loop() {
@@ -267,7 +299,7 @@ void loop() {
   done = false; //reset for another image
 }
 ````
-
+Below is the section of the car's readData() method that dynamically sizes the array that stores the carData[]. carData[] is the array that reads incoming data, then that data is copied over to the 2D array carDirections[index][32], the index gets incremented, and then three if statements check for the cases of an execute signal being received, an erase signal being received, or the max image length being reached. In each of these cases index is set back to 0 and done is set to true, but only when an execute signal or max image length signal is received does the car use the moveCar(int x, int y) method. When this happens, two for loops are used to go through every element in the 2D array carDirections[][] in pairs of two {x, y} and passes the data to the moveCar method.
 ```
 //Car's readData method
 void readData() {
