@@ -80,10 +80,17 @@ The LCD display uses two potentiometers to draw lines on the screen. Connecting 
 
 **Part 4: Integration**
 
+To put the final system together, a transceiver was put on both the car circuit an Etch A Sketch circuit for communication between the two. One minor issue with adding a transciever to the Etch A Sketch circuit is that the LCD screen and transciever both use pin 13 (SCLK) and pin 11 (MOSI). This problem is easily solved as seen in the Etch A Sketch circuit, because these pins can be shared without conflict.
+
+(SCLK --> brown wire, MOSI --> blue wire)
+
+![](https://github.com/baller4/ECE_387_Final_Project/blob/master/Circuits/pinsShared.png)
+
+The last part of integrating the circuit was designing a method of interpreting the data created by the Etch A Sketch into useful directions for the car. This is done largely through the use of Arduino's map() function. To further understand how this is done, [see the code explained here.](https://github.com/baller4/ECE_387_Final_Project/wiki/Code-Explained)
 
 ### Results
 
-The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hard coded to execute a specific amount of data without limiting the user.
+A video demonstration of the final product can be found in the video page on the sidebar, or below.The project came together very well in the end. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hard coded to execute a specific amount of data without limiting the user.
 
 [Etch A Sketch Code](https://github.com/baller4/ECE_387_Final_Project/blob/master/Etch_A_Sketch_master.ino)
 
