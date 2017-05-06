@@ -1,4 +1,4 @@
-# ECE 387 (Embedded Systems Design): Final Project
+## ECE 387 (Embedded Systems Design): Final Project
 
 ![](https://www.epictinker.com/v/vspfiles/photos/IT-NRF24L01-2.jpg)
 
@@ -11,7 +11,7 @@ By Ian Baker
 * [Results](https://github.com/baller4/ECE_387_Final_Project/wiki#results)
 * [References](https://github.com/baller4/ECE_387_Final_Project/wiki#references)
 
-## Introduction
+### Introduction
 
 Our Embedded Systems Design final project was to build a simple embedded system. For this project, I chose to put together a system that uses a circuit resembling the classic "Etch A Sketch" to control a RC car. The idea is the user uses the Etch A Sketch to draw an image and then the drawing gets sent to the RC car. The RC car converts the information from the drawing into directions and executes them. When the car finishes actuating the user's drawing, it sends a done signal to the Etch A Sketch and it resets for another image to be drawn. The major components of this project are the Etch A Sketch, and the communication between it and the car.
 
@@ -19,7 +19,7 @@ In my midterm project I used a 433 MHz RF transmitter and receiver for simple on
 
 Drawing on the Etch A Sketch circuit is done by reading values from two potentiometers, and mapping these values into usable numbers that manipulate the x and y position of the current point being drawn. The values are mapped to small enough values, between -2 and 2, so that the illusion of drawing a line appears to the user by drawing many points within pixels of one another. The LCD screen used to show this trick was the ST7735R 1.8" 18-bit Color TFT LCD Display from Adafruit, which takes advantage of the Arduino TFT LCD library. To increase user friendliness, while the image is being executed or erased the LCD screen changes completely red, green when the action has been finished, and then back to the drawing state to start over.
 
-## Required Parts
+### Required Parts
 
 * 1.8" 18-bit color TFT LCD display with microSD card breakout - ST7735R from Adafruit
 * 1 x Push Button
@@ -32,14 +32,14 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 * 1 x Motor Shield
 * 2 x Arduino Unos
 
-## The Building Process
+### The Building Process
 
 * Testing Two Way RF Communication
 * The Car
 * Putting the Etch A Sketch Together
 * Integration
 
-## Results
+### Results
 
 The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hardcoded to execute a specific amount of data without limiting the user.
 
@@ -49,6 +49,6 @@ The project came together very well in the end. A video demonstration of the fin
 
 [Demonstration](https://drive.google.com/file/d/0B2oOLvbjrUlyVFJzX2hVNEhPYWM/view)
 
-## References
+### References
 
 * [TFT LCD Library](https://www.arduino.cc/en/Reference/TFTLibrary)
