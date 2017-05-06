@@ -112,9 +112,9 @@ void draw() {
   TFTscreen.stroke(255, 255, 255); //(255, 255, 255) is white
   TFTscreen.point(xPos, yPos);
 
-  //if the erasePin is pressed
+  //if the erase button is pressed
   if(digitalRead(erasePin) == HIGH) {
-    TFTscreen.background(0, 0, 0);
+    TFTscreen.background(0, 0, 0); //make the background black again
     reInitPos();
   }
 
@@ -132,5 +132,58 @@ void reInitPos() {
 ## RC Car
 
 [Full Car Code](https://github.com/baller4/ECE_387_Final_Project/blob/master/carCode.ino)
+
+Below are the methods that were created using the SeeedMotorShieldV2 library. The two functions that were used to make these methods are the speed(selectMotor, setSpeed) and brake(selectMotor). The inputs to these functions range from -2 to 2, as they are the values from the Etch A Sketch.
+
+The first method is to move the car either forward or backward. It simply sets both motors to the same speed.
+```
+void verticalMove(int a) {
+  a = map(a, -2, 2, -100, 100);
+  motor.speed(0, a); //move motor 0
+  motor.speed(1, a); //move motor 1
+}
+````
+The turning method stops one of the motors and sets the other motor to the desired turn intensity.
+```
+void turn(int t) {
+  if(t > 0) { //right turn, moves left motor
+    t = map(t, -2, 2, 0, 100);
+    motor.brake(0);
+    motor.speed(1, t);
+  }
+  if(t < 0) { //left turn, moves right motor
+    t = t * -1; //to match turn speed
+    t = map(t, -2, 2, 0, 100);
+    motor.speed(0, t);
+    motor.brake(1);
+  }
+}
+````
+The stop car method is very easy to understand. All it does is stop both motors completely.
+```
+void stopCar() {
+  motor.brake(0); //stop motor 0
+  motor.brake(1); //stop motor 1
+}
+````
+Finally, the move car method utilizes the previous three methods to encapsulate the logic used in moving the car. A non-zero x value translate to some degree of turning, and a non-zero y value means the car should move vertically at some speed. If both x and y are non-zero, then the car should move both vertically and horizontally. If they are both zero then the car should stop. If x is zero and y is not, then the car will only move forward or backwards. Given the opposite case where y is zero and x is not, then the car will only turn.
+```
+//moveCar(int x, int y) method combines the use of verticalMove(int a), turn(int t), and stopCar()
+void moveCar(int x, int y) {
+  if((x != 0) && (y != 0)) {
+    verticalMove(y);
+    turn(x);
+  }
+  else if(x == 0 && y == 0) {
+    stopCar();
+  }
+  else if(x == 0) {
+    verticalMove(y);
+  }
+  else if(y == 0) {
+    turn(x);
+  }
+}
+````
 
 ## Combined Sections
