@@ -1,0 +1,1 @@
+![Etch A Sketch Circuit](https://github.com/baller4/ECE_387_Final_Project/blob/master/Circuits/Etch%20A%20Sketch%20Circuit.png)
