@@ -8,6 +8,10 @@ By Ian Baker
 * [Introduction](https://github.com/baller4/ECE_387_Final_Project/wiki#introduction)
 * [Required Parts](https://github.com/baller4/ECE_387_Final_Project/wiki#required-parts)
 * [The Building Process](https://github.com/baller4/ECE_387_Final_Project/wiki#the-building-process)
+    * Part 1: Testing Two Way RF Communication
+    * Part 2: The Car
+    * Part 3: Putting the Etch A Sketch Together
+    * Part 4: Integration
 * [Results](https://github.com/baller4/ECE_387_Final_Project/wiki#results)
 * [References](https://github.com/baller4/ECE_387_Final_Project/wiki#references)
 
@@ -59,6 +63,8 @@ The nRF2401 must use 3.3V as its power source or else issues may arise. Once eac
 The RC was built using a Seeed Motor Shield V2.0, but for this project most motor shields or a dual h-bridge could easily replace it. The shield was used to drive two built in DC motors on the SparkFun Magician Chassis. The complete car circuit, including the chassis, motor shield, arduino, and RF Transceiver, can be found at [this link](https://github.com/baller4/ECE_387_Final_Project/wiki/Car).
 
 **Part 3: Putting the Etch A Sketch Together**
+
+The main components of the Etch A Sketch are the TFT LCD color display, the two push buttons, and two potentiometers.
 
 **Part 4: Integration**
 
