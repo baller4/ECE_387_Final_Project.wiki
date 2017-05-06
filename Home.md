@@ -28,8 +28,8 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 * 2 x Breadboards
 * 2 x nRF24L01+ 2.4GHz Wireless RF Transceivers
 * 14 x Male to Female wires
-* 1 x RC Car
-* 1 x Motor Shield
+* 1 x RC Car (SparkFun Magician Chassis)
+* 1 x Motor Shield (Seeed Motor Shield V2.0)
 * 2 x Arduino Unos
 
 ### The Building Process
@@ -56,11 +56,18 @@ The nRF2401 must use 3.3V as its power source or else issues may arise. Once eac
 
 **Part 2:**
 
-The RC was built using a 
+The RC was built using a Seeed Motor Shield V2.0, but for this project most motor shields or a dual h-bridge could easily replace it. The shield was used to drive two built in DC motors on the SparkFun Magician Chassis. The complete car circuit, including the chassis, motor shield, arduino, and RF Transceiver, can be found at the link below.
+
+[Car Circuit](https://github.com/baller4/ECE_387_Final_Project/wiki/Car)
+
+**Part 3:**
+
+**Part 4:**
+
 
 ### Results
 
-The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hardcoded to execute a specific amount of data without limiting the user.
+The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hard coded to execute a specific amount of data without limiting the user.
 
 [Etch A Sketch Code](https://github.com/baller4/ECE_387_Final_Project/blob/master/Etch_A_Sketch_master.ino)
 
