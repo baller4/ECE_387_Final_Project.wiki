@@ -188,7 +188,10 @@ void moveCar(int x, int y) {
 
 ## Combined Sections
 
+The following blocks of code that are explained pull from all the previous sections above. This section explains the crucial logic that makes this project work.
+
 ```
+//Etch A Sketch Loop
 void loop() {
   
   while(drawing) {
@@ -253,6 +256,7 @@ void draw() {
 ````
 
 ```
+//Car loop
 void loop() {
   //while the Etch A Sketch (the master) is sending image data
   while(!done) {
@@ -265,6 +269,7 @@ void loop() {
 ````
 
 ```
+//Car's readData method
 void readData() {
   
    ...
