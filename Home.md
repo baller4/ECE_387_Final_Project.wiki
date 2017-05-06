@@ -52,3 +52,4 @@ The project came together very well in the end. A video demonstration of the fin
 ### References
 
 * [TFT LCD Library](https://www.arduino.cc/en/Reference/TFTLibrary)
+* [RF24 Library](http://tmrh20.github.io/RF24/)
