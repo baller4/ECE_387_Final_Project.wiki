@@ -34,10 +34,23 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 
 ### The Building Process
 
-* Testing Two Way RF Communication
-* The Car
-* Putting the Etch A Sketch Together
-* Integration
+* Part 1: Testing Two Way RF Communication
+* Part 2: The Car
+* Part 3: Putting the Etch A Sketch Together
+* Part 4: Integration
+
+**Part 1:**
+
+Before anything else, it was important to test that communication between the two transceivers was working. To connect the nRF2401 to an Arduino Uno use the following pin connects below. e.x. (nRF2401 Pin) --> (Arduino Pin)
+* Vcc --> 3.3V
+* GND --> GND
+* CSN --> Pin 5, or 9
+* CE --> Pin 6, or 10
+* MOSI --> Pin 11 (SPI)
+* MISO --> Pin 12 (SPI)
+* SCLK --> Pin 13 (SPI)
+
+![nRF2401 Pins](https://i.stack.imgur.com/Wg6a6.jpg)
 
 ### Results
 
