@@ -41,7 +41,7 @@ Drawing on the Etch A Sketch circuit is done by reading values from two potentio
 
 ## Results
 
-The project came together very well in the end. A video demonstration of the final product can be found in the video page below the home page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hardcoded to execute a specific amount of data without limiting the user.
+The project came together very well in the end. A video demonstration of the final product can be found in the video page on the sidebar, or below. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hardcoded to execute a specific amount of data without limiting the user.
 
 [Etch A Sketch Code](https://github.com/baller4/ECE_387_Final_Project/blob/master/Etch_A_Sketch_master.ino)
 
@@ -50,3 +50,5 @@ The project came together very well in the end. A video demonstration of the fin
 [Demonstration](https://drive.google.com/file/d/0B2oOLvbjrUlyVFJzX2hVNEhPYWM/view)
 
 ## References
+
+* [TFT LCD Library](https://www.arduino.cc/en/Reference/TFTLibrary)
