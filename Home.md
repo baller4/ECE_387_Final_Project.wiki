@@ -90,7 +90,7 @@ The last part of integrating the circuit was designing a method of interpreting 
 
 ### Results
 
-A video demonstration of the final product can be found in the video page on the sidebar, or below.The project came together very well in the end. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hard coded to execute a specific amount of data without limiting the user.
+A video demonstration of the final product can be found in the video page on the sidebar, or below. The project came together very well in the end. The most challenging part of the entire project was coming up with a way to dynamically size the data storing array on the car. Since there is no way of knowing how large of an image the user will draw, the car cannot be hard coded to execute a specific amount of data without limiting the user.
 
 [Etch A Sketch Code](https://github.com/baller4/ECE_387_Final_Project/blob/master/Etch_A_Sketch_master.ino)
 
